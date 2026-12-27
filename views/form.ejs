@@ -1,0 +1,41 @@
+<%- include("partials/header") %>
+<div class="breadcrumb"><a href="/">トップ</a> <span aria-hidden="true">/</span> <a href="/<%= system.key %>"><%= system.label %></a> <span aria-hidden="true">/</span> <%= edit ? '編集' : '新規登録' %></div>
+<div class="page-heading">
+  <div>
+    <h1><%= edit ? system.short + "の編集" : system.short + "の新規登録" %></h1>
+    <p><%= edit ? "変更する項目を入力してください。" : "登録する情報を入力してください。" %></p>
+  </div>
+</div>
+<section class="panel form-panel">
+  <% if (Object.keys(errors).length) { %>
+    <p class="alert" role="alert">入力内容を確認してください。</p>
+  <% } %>
+  <form action="<%= action %>" method="post">
+    <% if (edit) { %><p class="id-display">ID：<%= row.id %></p><% } %>
+    <% for (const field of system.fields) { const value = values[field.key] ?? ""; %>
+      <div class="field">
+        <label for="<%= field.key %>"><%= field.label %> <span class="required">必須</span></label>
+        <% if (field.type === "select") { %>
+          <select id="<%= field.key %>" name="<%= field.key %>" required <%= errors[field.key] ? 'aria-invalid=true aria-describedby=error-' + field.key : '' %>>
+            <option value="">選択してください</option>
+            <% for (const option of field.options) { %>
+              <option value="<%= option %>" <%= value === option ? "selected" : "" %>><%= option %></option>
+            <% } %>
+          </select>
+        <% } else { %>
+          <input id="<%= field.key %>" name="<%= field.key %>" type="<%= field.type %>" value="<%= value %>" required
+            <% if (field.type === "number") { %>min="<%= field.min %>" max="<%= field.max %>" step="1"<% } %>
+            <% if (field.type === "text") { %>maxlength="<%= field.max %>"<% } %>
+            <% if (field.placeholder) { %>placeholder="<%= field.placeholder %>"<% } %>
+            <% if (errors[field.key]) { %>aria-invalid="true" aria-describedby="error-<%= field.key %>"<% } %>>
+        <% } %>
+        <% if (errors[field.key]) { %><p class="field-error" id="error-<%= field.key %>"><%= errors[field.key] %></p><% } %>
+      </div>
+    <% } %>
+    <div class="actions">
+      <button class="button primary" type="submit"><%= edit ? "更新" : "登録" %></button>
+      <a class="button secondary" href="<%= back %>">戻る</a>
+    </div>
+  </form>
+</section>
+<%- include("partials/footer") %>

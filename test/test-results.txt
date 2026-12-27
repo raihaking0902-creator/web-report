@@ -1,0 +1,25 @@
+
+> web-programming-report@1.0.0 test
+> node --test test/app.test.js
+
+✔ トップ画面、3システムへのリンク、CSS、存在しないURL (127.014729ms)
+✔ players: 一覧・詳細・登録画面・編集画面 (75.516646ms)
+✔ players: 追加・編集・削除・ID維持・削除後の再登録 (148.660078ms)
+✔ players: 必須項目・不正な値・不正なID・空一覧 (192.863903ms)
+✔ games: 一覧・詳細・登録画面・編集画面 (26.481491ms)
+✔ games: 追加・編集・削除・ID維持・削除後の再登録 (74.685602ms)
+✔ games: 必須項目・不正な値・不正なID・空一覧 (139.345297ms)
+✔ assignments: 一覧・詳細・登録画面・編集画面 (31.279903ms)
+✔ assignments: 追加・編集・削除・ID維持・削除後の再登録 (42.878157ms)
+✔ assignments: 必須項目・不正な値・不正なID・空一覧 (124.847406ms)
+✔ 3システムのデータは独立している (44.142617ms)
+✔ サーバ再起動相当の新規起動で初期データに戻る (22.54316ms)
+✔ 入力したHTMLタグがそのまま実行されない (12.673355ms)
+ℹ tests 13
+ℹ suites 0
+ℹ pass 13
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1702.8875

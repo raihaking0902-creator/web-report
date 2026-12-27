@@ -1,0 +1,18 @@
+<%- include("partials/header") %>
+<section class="hero">
+  <h1>Webアプリ管理システム</h1>
+  <p>管理するデータの種類を選んでください。</p>
+</section>
+<div class="app-grid">
+  <% const symbols = { players: "⚽", games: "🎮", assignments: "📝" }; %>
+  <% for (const item of systems) { %>
+    <a class="app-card" href="/<%= item.key %>">
+      <span class="app-icon" aria-hidden="true"><%= symbols[item.key] %></span>
+      <h2><%= item.label %></h2>
+      <p><%= item.description %></p>
+      <span class="card-count">登録数：<%= item.data.length %>件</span>
+      <span class="card-link">一覧を見る <span aria-hidden="true">→</span></span>
+    </a>
+  <% } %>
+</div>
+<%- include("partials/footer") %>

@@ -1,0 +1,13 @@
+実画面撮影: / -> 01-top.png
+実画面撮影: /players -> 02-players-list.png
+実画面撮影: /players/1 -> 03-players-detail.png
+実画面撮影: /players/create -> 04-players-create.png
+実画面撮影: /players/edit/1 -> 05-players-edit.png
+実画面撮影: /players/delete/1 -> 06-players-delete.png
+実画面撮影: /games -> 07-games-list.png
+実画面撮影: /assignments -> 08-assignments-list.png
+ブラウザ操作確認: players 一覧・詳細・登録・編集・削除取消・削除 成功
+ブラウザ操作確認: games 一覧・詳細・登録・編集・削除取消・削除 成功
+ブラウザ操作確認: assignments 一覧・詳細・登録・編集・削除取消・削除 成功
+モバイル表示5画面、ブラウザエラーなし
+Chromium: 158.0.8127.0

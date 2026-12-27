@@ -1,0 +1,47 @@
+<%- include("partials/header") %>
+<div class="breadcrumb"><a href="/">トップ</a> <span aria-hidden="true">/</span> <%= system.label %></div>
+<div class="page-heading">
+  <div>
+    <h1><%= system.label %></h1>
+    <p><%= system.description %></p>
+  </div>
+  <a class="button primary" href="/<%= system.key %>/create">＋ 新規登録</a>
+</div>
+<section class="panel">
+  <div class="panel-heading">
+    <h2><%= system.short %>一覧</h2>
+    <span class="count"><%= rows.length %>件</span>
+  </div>
+  <% if (rows.length === 0) { %>
+    <p class="empty">登録されている<%= system.short %>がいません。</p>
+  <% } else { %>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th scope="col">ID</th>
+          <% for (const key of system.listKeys) { const field = system.fields.find(f => f.key === key); %>
+            <th scope="col"><%= field.label %></th>
+          <% } %>
+          <th scope="col">操作</th>
+        </tr></thead>
+        <tbody>
+          <% for (const row of rows) { %>
+            <tr>
+              <td><%= row.id %></td>
+              <% for (const key of system.listKeys) { %>
+                <td>
+                  <% if (key === system.nameKey) { %>
+                    <a class="item-name" href="/<%= system.key %>/<%= row.id %>"><%= row[key] %></a>
+                  <% } else { %>
+                    <%= row[key] %>
+                  <% } %>
+                </td>
+              <% } %>
+              <td><a class="detail-link" href="/<%= system.key %>/<%= row.id %>">詳細 <span aria-hidden="true">→</span></a></td>
+            </tr>
+          <% } %>
+        </tbody>
+      </table>
+    </div>
+  <% } %>
+</section>
+<%- include("partials/footer") %>

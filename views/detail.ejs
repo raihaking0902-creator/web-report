@@ -1,0 +1,23 @@
+<%- include("partials/header") %>
+<div class="breadcrumb"><a href="/">トップ</a> <span aria-hidden="true">/</span> <a href="<%= base %>"><%= system.label %></a> <span aria-hidden="true">/</span> 詳細</div>
+<div class="page-heading">
+  <div>
+    <h1><%= row[system.nameKey] %></h1>
+    <p><%= system.short %>の登録情報</p>
+  </div>
+  <a class="button secondary" href="<%= base %>">一覧に戻る</a>
+</div>
+<section class="panel detail-panel">
+  <div class="panel-heading"><h2>詳細情報</h2></div>
+  <dl class="details">
+    <div><dt>ID</dt><dd><%= row.id %></dd></div>
+    <% for (const field of system.fields) { %>
+      <div><dt><%= field.label %></dt><dd><%= row[field.key] %></dd></div>
+    <% } %>
+  </dl>
+  <div class="actions">
+    <a class="button primary" href="<%= base %>/edit/<%= row.id %>">編集</a>
+    <a class="button danger-outline" href="<%= base %>/delete/<%= row.id %>">削除</a>
+  </div>
+</section>
+<%- include("partials/footer") %>

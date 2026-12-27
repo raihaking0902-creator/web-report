@@ -1,0 +1,15 @@
+<%- include("partials/header") %>
+<div class="breadcrumb"><a href="/">トップ</a> <span aria-hidden="true">/</span> <a href="<%= base %>"><%= system.label %></a> <span aria-hidden="true">/</span> 削除確認</div>
+<div class="page-heading"><div><h1>削除の確認</h1><p>削除するデータに間違いがないか確認してください。</p></div></div>
+<section class="panel form-panel">
+  <div class="alert">一度削除した情報は元に戻せません。</div>
+  <dl class="details">
+    <div><dt>ID</dt><dd><%= row.id %></dd></div>
+    <div><dt><%= system.fields.find(f => f.key === system.nameKey).label %></dt><dd><%= row[system.nameKey] %></dd></div>
+  </dl>
+  <form method="post" action="<%= base %>/delete/<%= row.id %>" class="actions">
+    <button class="button danger" type="submit">削除する</button>
+    <a class="button secondary" href="<%= base %>/<%= row.id %>">戻る</a>
+  </form>
+</section>
+<%- include("partials/footer") %>

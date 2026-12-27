@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title><%= pageTitle %></title>
+  <link rel="stylesheet" href="/public/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="/" class="brand">Webアプリ管理</a>
+      <nav aria-label="システムメニュー">
+        <% for (const item of systems) { %>
+          <a href="/<%= item.key %>" class="<%= system && item.key === system.key ? 'active' : '' %>" <%- system && item.key === system.key ? 'aria-current="page"' : '' %>><%= item.label %></a>
+        <% } %>
+      </nav>
+    </div>
+  </header>
+  <main class="container">
